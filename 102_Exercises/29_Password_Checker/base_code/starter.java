@@ -29,7 +29,41 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+        int strength1 = 0;  //8 or more characters
+        int strength2 = 0;  //special symbol
+        int strength3 = 0;  // both 1 and 2
+        int noStrength = 0;
 
+        String symbols = "!@#$%^&*";
+
+        for (int j = 0; j < passwords.length; j++) {
+            String pw = passwords[j];
+            boolean hasLength = pw.length() >= 8;
+            boolean hasSymbol = false;
+
+            // Check required syumbols in password
+            for (int k = 0; k < symbols.length(); k++) {
+                if (pw.contains(String.valueOf(symbols.charAt(k)))) {
+                hasSymbol = true;
+                break;
+                }
+            }
+
+            if (hasLength && hasSymbol) {
+                strength3++;
+            } else if (hasLength) {
+                strength1++;
+            } else if (hasSymbol) {
+                strength2++;
+            } else {
+                noStrength++;
+            }
+        }
+
+        System.out.println("Thereare " + strength1 + " passwords of strength 1 with 8 or more characters.");
+        System.out.println("There are " + strength2 + " passwords of strength 2 with a special symbol.");
+        System.out.println("There are " + strength3 + " passwords of strenth 3 with both strength 1 and 2.");
+        System.out.println("There are " + noStrength + " passwords with no strength.");
 		
 	}
 }
